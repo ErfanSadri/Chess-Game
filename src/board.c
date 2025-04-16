@@ -8,7 +8,16 @@ void board_init() {
    
     
     // Set black pieces (lowercase)
+    // r, n, b, q, k, b, n, r
+    // p, p, p, p, p, p, p, p, 
     
+
+    // Set empty middle
+    // Null, Null, Null, Null, Null, Null, Null, Null, 
+    // Null, Null, Null, Null, Null, Null, Null, Null, 
+    // Null, Null, Null, Null, Null, Null, Null, Null, 
+    // Null, Null, Null, Null, Null, Null, Null, Null, 
+
 
     // Set empty middle
 
