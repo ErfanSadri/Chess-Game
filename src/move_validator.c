@@ -21,17 +21,87 @@
   - Returns `true` if the player is in check and has no legal moves.
 - Implementation may simulate moves and undo them.*/
 
-static bool is_straight(Move m) {
-    
 
+
+static bool is_straight(Move m) {
+    //Check if move is in same row or column
+    return (m.from_row == m.to_row || m.from_col == m.to_col);
+    
+    
 }
 
 // Helper: checks if move is diagonal
 static bool is_diagonal(Move m) {
-
+    //Check if move is in same row or column
+    return (abs(m.from_row - m.to_row) == abs(m.from_col - m.to_col));
+    
 }
 
-bool is_valid_move(Move move, char player) {
-    
 
+bool is_valid_move(Move move, char current_player) {
+    char piece = board_get(move.from_row, move.from_col);
+
+    // Empty source
+    if (piece == ' ') return false;
+
+    // Check piece belongs to player
+    if (current_player == 'W' && !isupper(piece)) return false;
+    if (current_player == 'B' && !islower(piece)) return false;
+
+    // Normalize piece to lowercase for logic
+    char normalized = tolower(piece);
+
+    switch (normalized) {
+        case 'p':
+            return validate_pawn_move(move, current_player);
+        case 'r':
+            return validate_rook_move(move);
+        case 'n':
+            return validate_knight_move(move);
+        case 'b':
+            return validate_bishop_move(move);
+        case 'q':
+            return validate_queen_move(move);
+        case 'k':
+            return validate_king_move(move);
+        default:
+            return false;
+    }
+}
+
+
+
+static bool validate_pawn_move(Move move, char current_player) {
+    int direction = (current_player == 'w') ? -1 : 1; //Direction of pawn movement
+    int start_row = (current_player == 'w') ? 6 : 1; // Defines starting row
+
+    int row_diff = move.to_row - move.from_row;
+    int col_diff = abs(move.to_col - move.from_col);
+    
+    char target = board_get(move.to_row, move.to_col);
+
+    // Moving forward
+    if (col_diff == 0) {
+        // One square forward
+        if (row_diff == direction && target == ' ') {
+            return true;
+        }
+        // Two squares from starting position
+        if (move.from_row == start_row &&
+            row_diff == 2 * direction &&
+            target == ' ' &&
+            board_get(move.from_row + direction, move.from_col) == ' ') {
+            return true;
+        }
+    }
+
+    // Capturing diagonally
+    if (col_diff == 1 && row_diff == direction) {
+        if (target != ' ') {
+            if (current_player == 'w' && islower(target)) return true;
+            if (current_player == 'b' && isupper(target)) return true;
+        }
+    }
+
+    return false;
 }
