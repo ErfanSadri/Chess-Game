@@ -1,11 +1,91 @@
 // board.c stub
 #include "board.h"
 
-char board[BOARD_SIZE][BOARD_SIZE];
+struct board 
+{
+    char board[BOARD_SIZE][BOARD_SIZE];
+
+
+};
+
 
 void board_init() {
     // Pieces: R, N, B, Q, K, B, N, R
-   
+    
+    int row, col;
+    for(row=0;row<8;row++)
+    {
+        for(col=0;col<8;col++)
+        {
+            board[row][col] = '.';
+            //set white rooks
+            if((row==0 & col==0) ||(row==0 & col==7) ) 
+            {
+                board[row][col] ="R";
+            }
+            //set black rooks
+            if((row==7 & col==0) || (row==7 & col==7))
+            {
+                board[row][col] = 'r';
+            }
+            
+            //set white knights
+            if((row==0 & col==1) ||(row==0 & col==6) ) 
+            {
+                board[row][col] ="N";
+            }
+            //set black knights
+            if((row==7 & col==1) || (row==7 & col==6))
+            {
+                board[row][col] = 'n';
+            }
+            
+            //set white bishops
+            if((row==0 & col==2) ||(row==0 & col==5) ) 
+            {
+                board[row][col] ="R";
+            }
+            //set black bishops
+            if((row==7 & col==2) || (row==7 & col==5))
+            {
+                board[row][col] = 'r';
+            }
+            
+            //set white Queen
+            if(row==0 & col==3) 
+            {
+                board[row][col] ="Q";
+            }
+            //set black Queen
+            if(row==7 & col==3)
+            {
+                board[row][col] = 'q';
+            }
+
+            //set white King
+            if(row==0 & col==4) 
+            {
+                board[row][col] ="K";
+            }
+            //set black King
+            if(row==7 & col==4) 
+            {
+                board[row][col] ="k";
+            }
+
+            //set white pawns
+            if(row==1) 
+            {
+                board[row][col] ="P";
+            }
+            //set black pawns
+            if(row==6) 
+            {
+                board[row][col] ="p";
+            }
+            
+        }
+    }
 
     
     // Set black pieces (lowercase)
@@ -84,6 +164,7 @@ void board_init() {
 char board_get(int row, int col) {
     //look at board position row, col
     // return what is at that position
+    
 }
 
 void board_set(int row, int col, char piece) {
