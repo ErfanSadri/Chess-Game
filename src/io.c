@@ -44,5 +44,9 @@ bool io_get_move(Move* move)
     move->from_row = rank_to_row(input[1]);
     move->to_col = file_to_col(input[3]);
     move->to_row = rank_to_row(input[4]);
-    return true;
+    if (is_valid_move(move, player_get_current()))
+    {
+        return true;
+    }
+    return false;
 }
