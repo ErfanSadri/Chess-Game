@@ -11,10 +11,11 @@ void board_init() {
     
 
     // Set empty middle
-
+   
 
     // Set white pieces (uppercase)
-
+    // R, N, B, Q, K, B, N, R
+    // P, P, P, P, P, P, P, P
 }
 
 char board_get(int row, int col) {
