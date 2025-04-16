@@ -52,6 +52,33 @@ void board_init() {
     // Set white pieces (uppercase)
     // R, N, B, Q, K, B, N, R
     // P, P, P, P, P, P, P, P
+
+    //set white rooks
+    board_set(1,1,'R');
+    board_set(1,8,'R');
+
+    // set white knights
+    board_set(1,2,'N');
+    board_set(1,7,'N');
+
+    //set white bishops
+    board_set(1,3,'B');
+    board_set(1,6,'B');
+
+    //set white king and queen
+    board_set(1,4,'Q');
+    board_set(1,5,'K');
+    
+    //set white pawns
+    board_set(2,1,'P');
+    board_set(2,2,'P');
+    board_set(2,3,'P');
+    board_set(2,4,'P');
+    board_set(2,5,'P');
+    board_set(2,6,'P');
+    board_set(2,7,'P');
+    board_set(2,8,'P');
+    
 }
 
 char board_get(int row, int col) {
