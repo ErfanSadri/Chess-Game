@@ -1,10 +1,10 @@
 // board.c stub
 #include "board.h"
 
+//C itself doesn't have private structs, can maybe use opaque pointer
 struct board 
 {
     char board[BOARD_SIZE][BOARD_SIZE];
-
 
 };
 
@@ -12,76 +12,101 @@ struct board
 void board_init() {
     // Pieces: R, N, B, Q, K, B, N, R
     
+    /*
+        we can also initialize the board like this:
+        board = {
+            {R, N, B, Q, K, B, N, R}, // 1st row
+            {P, P, P, P, P, P, P, P}, // 2nd row
+            {., ., ., ., ., ., ., .}, // 3rd row
+            {., ., ., ., ., ., ., .}, // 4th row
+            {., ., ., ., ., ., ., .}, // 5th row
+            {., ., ., ., ., ., ., .}, // 6th row
+            {p, p, p, p, p, p, p, p}, // 7th row
+            {r, n, b, q, k, b, n, r}  // 8th row
+        };
+    */
+
+    struct board s1;
+
+
     int row, col;
     for(row=0;row<8;row++)
     {
         for(col=0;col<8;col++)
         {
-            board[row][col] = '.';
+            //sets each position as a period, representing it being empty
+            //then work through each position which should have a piece starting on it and place the piece there
+            //originally was just going to hard code it via calls to board_set
+            //then jaya flamed me for it so now we are doing the same thing but with for loops
+            //unfortunately I am too stupid to figure out a smarter way to do this so we are using 12 if statements
+
+
+            s1.board[row][col] = '.';
+            
             //set white rooks
             if((row==0 & col==0) ||(row==0 & col==7) ) 
             {
-                board[row][col] ="R";
+                s1.board[row][col] ="R";
             }
             //set black rooks
-            if((row==7 & col==0) || (row==7 & col==7))
+            else if((row==7 & col==0) || (row==7 & col==7))
             {
-                board[row][col] = 'r';
+                s1.board[row][col] = 'r';
             }
             
             //set white knights
-            if((row==0 & col==1) ||(row==0 & col==6) ) 
+            else if((row==0 & col==1) ||(row==0 & col==6) ) 
             {
-                board[row][col] ="N";
+                s1.board[row][col] ="N";
             }
             //set black knights
-            if((row==7 & col==1) || (row==7 & col==6))
+            else if((row==7 & col==1) || (row==7 & col==6))
             {
-                board[row][col] = 'n';
+                s1.board[row][col] = 'n';
             }
             
             //set white bishops
-            if((row==0 & col==2) ||(row==0 & col==5) ) 
+            else if((row==0 & col==2) ||(row==0 & col==5) ) 
             {
-                board[row][col] ="R";
+                s1.board[row][col] ="R";
             }
             //set black bishops
-            if((row==7 & col==2) || (row==7 & col==5))
+            else if((row==7 & col==2) || (row==7 & col==5))
             {
-                board[row][col] = 'r';
+                s1.board[row][col] = 'r';
             }
             
             //set white Queen
-            if(row==0 & col==3) 
+            else if(row==0 & col==3) 
             {
-                board[row][col] ="Q";
+                s1.board[row][col] ="Q";
             }
             //set black Queen
-            if(row==7 & col==3)
+            else if(row==7 & col==3)
             {
-                board[row][col] = 'q';
+                s1.board[row][col] = 'q';
             }
 
             //set white King
-            if(row==0 & col==4) 
+            else if(row==0 & col==4) 
             {
-                board[row][col] ="K";
+                s1.board[row][col] ="K";
             }
             //set black King
-            if(row==7 & col==4) 
+            else if(row==7 & col==4) 
             {
-                board[row][col] ="k";
+                s1.board[row][col] ="k";
             }
 
             //set white pawns
-            if(row==1) 
+            else if(row==1) 
             {
-                board[row][col] ="P";
+                s1.board[row][col] ="P";
             }
             //set black pawns
-            if(row==6) 
+            else if(row==6) 
             {
-                board[row][col] ="p";
+                s1.board[row][col] ="p";
             }
             
         }
@@ -93,7 +118,7 @@ void board_init() {
     // p, p, p, p, p, p, p, p, 
     
     //set black rooks
-    board_set(8,1,'r');
+    /*board_set(8,1,'r');
     board_set(8,8,'r');
 
     // set black knights
@@ -158,15 +183,15 @@ void board_init() {
     board_set(2,6,'P');
     board_set(2,7,'P');
     board_set(2,8,'P');
-    
+    */
 }
 
 char board_get(int row, int col) {
-    //look at board position row, col
-    // return what is at that position
-    
+    char a = 'Z';
+    a = board[row-1][col-1];
+    return a;
 }
 
 void board_set(int row, int col, char piece) {
-
+    board[row-1][col-1] = piece;
 }
