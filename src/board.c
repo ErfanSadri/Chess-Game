@@ -162,11 +162,14 @@ void board_init() {
 }
 
 char board_get(int row, int col) {
-    //look at board position row, col
-    // return what is at that position
-    
+    char piece = board[row][col];
+    if (piece == ' ') {
+        return '.'; // Return '.' for empty squares
+    }
+    return piece;   // Return the piece character
 }
 
 void board_set(int row, int col, char piece) {
+    
 
 }
