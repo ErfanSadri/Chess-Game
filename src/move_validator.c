@@ -72,8 +72,8 @@ bool is_valid_move(Move move, char current_player) {
 
 
 static bool validate_pawn_move(Move move, char current_player) {
-    int direction = (current_player == 'w') ? -1 : 1; //Direction of pawn movement
-    int start_row = (current_player == 'w') ? 6 : 1; // Defines starting row
+    int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement based on color
+    int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row based on color
 
     int row_diff = move.to_row - move.from_row;
     int col_diff = abs(move.to_col - move.from_col);
@@ -96,12 +96,37 @@ static bool validate_pawn_move(Move move, char current_player) {
     }
 
     // Capturing diagonally
-    if (col_diff == 1 && row_diff == direction) {
-        if (target != ' ') {
+    if (col_diff == 1 && row_diff == direction) { //If piece is diagonal to pawn
+        if (target != ' ') { //If target is opposite color
             if (current_player == 'w' && islower(target)) return true;
             if (current_player == 'b' && isupper(target)) return true;
         }
     }
 
+    return false;
+}
+
+static bool validate_rook_move(Move move) {
+    int row_diff = abs(move.to_row - move.from_row);
+    int col_diff = abs(move.to_col - move.from_col);
+    
+    char target = board_get(move.to_row, move.to_col);
+    char piece = board_get(move.from_row, move.from_col);
+
+    // Check if the move is straight (same row or column)
+    if (is_straight(move)) {
+        // Check if the path is clear (no pieces in between)
+        for (int i = 1; i < abs(row_diff + col_diff); i++) {
+            int row_step = (row_diff == 0) ? 0 : (row_diff > 0 ? i : -i); // checks if 
+            int col_step = (col_diff == 0) ? 0 : (col_diff > 0 ? i : -i);
+            if (board_get(move.from_row + row_step, move.from_col + col_step) != ' ') {
+                return false; // Path is blocked
+            }
+        }
+        // Check if the target square is empty or occupied by an opponent's piece
+        if (target == ' ' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
+            return true;
+        }
+    }
     return false;
 }
