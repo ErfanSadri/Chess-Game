@@ -11,6 +11,19 @@ struct board
 
 void board_init() {
     // Pieces: R, N, B, Q, K, B, N, R
+    /*
+        we can also initialize the board like this:
+        board = {
+            {R, N, B, Q, K, B, N, R}, // 1st row
+            {P, P, P, P, P, P, P, P}, // 2nd row
+            {., ., ., ., ., ., ., .}, // 3rd row
+            {., ., ., ., ., ., ., .}, // 4th row
+            {., ., ., ., ., ., ., .}, // 5th row
+            {., ., ., ., ., ., ., .}, // 6th row
+            {p, p, p, p, p, p, p, p}, // 7th row
+            {r, n, b, q, k, b, n, r}  // 8th row
+        };
+    */
     
     int row, col;
     for(row=0;row<8;row++)
@@ -163,13 +176,17 @@ void board_init() {
 
 char board_get(int row, int col) {
     char piece = board[row][col];
-    if (piece == ' ') {
-        return '.'; // Return '.' for empty squares
-    }
     return piece;   // Return the piece character
 }
 
 void board_set(int row, int col, char piece) {
-    
+    /*
+        if row or col is out of bounds, return false
+        if piece is not a valid piece, return false 
+        else {  
+            temporarily store the piece in a variable
+            set the piece on the board at the given row and column
+            set piece's old position to empty
+    */
 
 }
