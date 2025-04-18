@@ -11,10 +11,8 @@ void board_init() {
 
     //initialize the board with empty spaces
     // '.' represents an empty square
-    for(int row=0; row<8; row++)
-    {
-        for(int col=0; col<8; col++)
-        {
+    for(int row=0; row<8; row++) {
+        for(int col=0; col<8; col++){
             board[row][col] = '.';
         }
     }
