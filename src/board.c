@@ -2,46 +2,43 @@
 #include "board.h"
 
 //C itself doesn't have private structs, can maybe use opaque pointer
-struct board 
-{
-    char board[BOARD_SIZE][BOARD_SIZE];
-
-};
-
+//I dont think we need to use struct and pointers, we are given to use it as global variable
+//we want to access the board directly, no? or am I dumb
+char board[BOARD_SIZE][BOARD_SIZE];
 
 void board_init() {
     // Pieces: R, N, B, Q, K, B, N, R
-    
-    struct board s1;
 
+    //initialize the board with empty spaces
+    // '.' represents an empty square
     for(int row=0; row<8; row++)
     {
         for(int col=0; col<8; col++)
         {
-            s1.board[row][col] = '.';
+            board[row][col] = '.';
         }
     }
             
-            s1.board[0][0] = s1.board[0][7] = 'R';  //set white rooks
-            s1.board[0][1] = s1.board[0][6] = 'N';  //set white knights
-            s1.board[0][2] = s1.board[0][5] = 'B';  //set white bishops
-            s1.board[0][3] = 'Q';   //set white queen
-            s1.board[0][4] = 'K';   //set white king
+            board[0][0] = board[0][7] = 'R';  //set white rooks
+            board[0][1] = board[0][6] = 'N';  //set white knights
+            board[0][2] = board[0][5] = 'B';  //set white bishops
+            board[0][3] = 'Q';   //set white queen
+            board[0][4] = 'K';   //set white king
             
             //set white pawns
             for (int col = 0; col < 8; col++) {
-                s1.board[1][col] = 'P';  
+                board[1][col] = 'P';  
             }
             
-            s1.board[7][0] = s1.board[7][7] = 'r';  //set black rooks
-            s1.board[7][1] = s1.board[7][6] = 'n';  //set black knights   
-            s1.board[7][2] = s1.board[7][5] = 'b';  //set black bishops
-            s1.board[7][3] = 'q';   //set black queen
-            s1.board[7][4] = 'k';   //set black king
+            board[7][0] = board[7][7] = 'r';  //set black rooks
+            board[7][1] = board[7][6] = 'n';  //set black knights   
+            board[7][2] = board[7][5] = 'b';  //set black bishops
+            board[7][3] = 'q';   //set black queen
+            board[7][4] = 'k';   //set black king
 
             //set black pawns
             for (int col = 0; col < 8; col++) {
-                s1.board[6][col] = 'p';  
+                board[6][col] = 'p';  
             }
 }
 
