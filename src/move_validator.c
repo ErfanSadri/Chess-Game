@@ -42,7 +42,7 @@ bool is_valid_move(Move move, char current_player) {
     char piece = board_get(move.from_row, move.from_col);
 
     // Empty source
-    if (piece == ' ') return false;
+    if (piece == '.') return false;
 
     // Check piece belongs to player
     if (current_player == 'W' && !isupper(piece)) return false;
@@ -105,3 +105,4 @@ static bool validate_pawn_move(Move move, char current_player) {
 
     return false;
 }
+
