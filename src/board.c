@@ -2,7 +2,7 @@
 #include "board.h"
 
 //C itself doesn't have private structs, can maybe use opaque pointer
-//I dont think we need to use struct and pointers, we are given to use it as global variable
+//I dont think we need to use struct and pointers, we are given to use it as global variable (skeleton)
 //we want to access the board directly, no? or am I dumb
 char board[BOARD_SIZE][BOARD_SIZE];
 
