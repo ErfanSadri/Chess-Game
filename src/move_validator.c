@@ -71,8 +71,8 @@ bool is_valid_move(Move move, char current_player) {
 
 
 static bool validate_pawn_move(Move move, char current_player) {
-    int direction = (current_player == 'w') ? -1 : 1; //Direction of pawn movement
-    int start_row = (current_player == 'w') ? 6 : 1; // Defines starting row
+    int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement
+    int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row
 
     int row_diff = move.to_row - move.from_row;
     int col_diff = abs(move.to_col - move.from_col);
@@ -97,8 +97,8 @@ static bool validate_pawn_move(Move move, char current_player) {
     // Capturing diagonally
     if (col_diff == 1 && row_diff == direction) {
         if (target != '.') {
-            if (current_player == 'w' && islower(target)) return true;
-            if (current_player == 'b' && isupper(target)) return true;
+            if (current_player == 'W' && islower(target)) return true;
+            if (current_player == 'B' && isupper(target)) return true;
         }
     }
 
@@ -219,6 +219,8 @@ static bool validate_king_move(Move move, char current_player){
     row = |to_row - from_row| = 1 && col = |to_col - from_col| = 0
     col = |to_col - from_col| = 1 && row = |to_row - from_row| = 0
     row = |to_row - from_row| = 1 && col = |to_col - from_col| = 1
+
+    what about if out of board? where would we put bound check?
     */
 
     int row_diff = abs(move.to_row - move.from_row);
