@@ -184,7 +184,7 @@ static bool validate_bishop_move(Move move, char current_player){
         int row = move.from_row + row_step;
         int col = move.from_col + col_step;
         
-        //Plus one column and row step at the same time
+        //Plus/Minus one column and row step at the same time
         while (row != move.to_row && col != move.to_col) {  
             if (board_get(row, col) != '.')
                 return false;
