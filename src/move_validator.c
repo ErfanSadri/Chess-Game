@@ -109,7 +109,7 @@ static bool validate_rook_move(Move move, char current_player) {
     //Check if move is in straight line
     if (!is_straight(move))
         return false;
-
+    
     //Moving horizontally & checking if path is clear
     if (move.from_row == move.to_row) {
         int step;
@@ -147,7 +147,7 @@ static bool validate_rook_move(Move move, char current_player) {
 
 static bool validate_knight_move(Move move, char current_player) {
     /*
-    Knight moves in L shape: 2 squares in one up/down and 1 square left/right
+    Knight moves in L shape: 2 squares up/down and 1 square left/right
                             or 1 square up/down and 2 squares left/right.
     */
     
@@ -200,6 +200,15 @@ static bool validate_bishop_move(Move move, char current_player){
             return true;
         if (current_player == 'B' && isupper(target))
             return true;
+    }
+    return false;
+}
+
+static bool validate_queen_move(Move move, char current_player){
+    //Already implement rook and bishop move validation, we can just call them
+    if (validate_rook_move(move, current_player) || 
+        validate_bishop_move(move, current_player)) {
+        return true;
     }
     return false;
 }
