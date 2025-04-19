@@ -55,15 +55,15 @@ bool is_valid_move(Move move, char current_player) {
         case 'p':
             return validate_pawn_move(move, current_player);
         case 'r':
-            return validate_rook_move(move);
+            return validate_rook_move(move, current_player);
         case 'n':
-            return validate_knight_move(move);
+            return validate_knight_move(move, current_player);
         case 'b':
-            return validate_bishop_move(move);
+            return validate_bishop_move(move, current_player);
         case 'q':
-            return validate_queen_move(move);
+            return validate_queen_move(move, current_player);
         case 'k':
-            return validate_king_move(move);
+            return validate_king_move(move, current_player);
         default:
             return false;
     }
