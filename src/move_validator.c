@@ -109,7 +109,7 @@ static bool validate_rook_move(Move move, char current_player) {
     //Check if move is in straight line
     if (!is_straight(move))
         return false;
-    
+
     //Moving horizontally & checking if path is clear
     if (move.from_row == move.to_row) {
         int step;
@@ -209,6 +209,29 @@ static bool validate_queen_move(Move move, char current_player){
     if (validate_rook_move(move, current_player) || 
         validate_bishop_move(move, current_player)) {
         return true;
+    }
+    return false;
+}
+
+static bool validate_king_move(Move move, char current_player){
+    /*
+    King can move one square in any direction.
+    row = |to_row - from_row| = 1 && col = |to_col - from_col| = 0
+    col = |to_col - from_col| = 1 && row = |to_row - from_row| = 0
+    row = |to_row - from_row| = 1 && col = |to_col - from_col| = 1
+    */
+
+    int row_diff = abs(move.to_row - move.from_row);
+    int col_diff = abs(move.to_col - move.from_col);
+
+    if ((row_diff == 1 && col_diff == 0) || (col_diff == 1 && row_diff == 0) || (row_diff == 1 && col_diff == 1)) {
+        char target = board_get(move.to_row, move.to_col);
+        if (target == '.')
+            return true;
+        if (current_player == 'W' && islower(target))
+            return true;
+        if (current_player == 'B' && isupper(target))
+            return true;
     }
     return false;
 }
