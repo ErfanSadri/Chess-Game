@@ -65,20 +65,65 @@ bool is_in_check(char player) {
 }
 
 bool is_checkmate(char player) {
-    /*
-    ***Can I use is_in_check() here? and while loop?? 
-    check if king is in check, 
-    If yes, check if there is any square the king can move to
-    Check again if the king is in check.
-    If yes, repeat the process until there is no square the king can move to.
-    If no, return true.
-    else return false.
+    if (!is_in_check(player)) {
+        return false; // No checkmate
+    }
 
-    another way to counter check is to block the attack by moving a piece in between the king and the attacking piece.
-    Check if there is any piece that can block the attack.  
-    */
+    // King's Position
+    int king_row = -1, king_col = -1;
+    char king_piece = (player == 'W') ? 'K' : 'k';
+    for(int row = 0; row < 8; row++) {
+        for(int col = 0; col < 8; col++) {
+            if(board[row][col] == king_piece) {
+                king_row = row;
+                king_col = col;
+                break;
+            }
+        }
+    }
 
+    // Possible moves for the king to escape
+    for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
+            if (dr == 0 && dc == 0) continue; // Skip the current position
+            
+            int new_row = king_row + dr;
+            int new_col = king_col + dc;
+            
+            // Check if the new position is within the bounds
+            if (new_row >= 0 && new_row < 8 && new_col >= 0 && new_col < 8) {
+                char original_piece = board[new_row][new_col];
+                board[king_row][king_col] = '.'; // Temporarily move the king
+                board[new_row][new_col] = king_piece; // Move the king to the new position
 
+                // Restore the board and return false (not checkmate)
+                if(!is_in_check(player)) {
+                    board[king_row][king_col] = king_piece;
+                    board[new_row][new_col] = original_piece;
+                    return false;
+                    }
+                
+                // Restore the board
+                board[king_row][king_col] = king_piece;
+                board[new_row][new_col] = original_piece; 
+                }
+            }
+        }
+        // No valid moves, checkmate
+        return true; 
+        
+        /*
+        ***Can I use is_in_check() here? and while loop?? 
+        check if king is in check, 
+        If yes, check if there is any square the king can move to
+        Check again if the king is in check.
+        If yes, repeat the process until there is no square the king can move to.
+        If no, return true.
+        else return false.
 
-           
-}
+        another way to counter check is to block the attack by moving a piece in between the king and the attacking piece.
+        Check if there is any piece that can block the attack.  
+        */
+
+    }
+    
