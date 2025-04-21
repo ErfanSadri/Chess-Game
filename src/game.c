@@ -10,13 +10,28 @@
 #include "player.h"
 
 void game_loop() {
-  // Get move from user
+  // Initialize the game
+  board_init();
+  char current_player = "W"; // Start with White
 
-  // Initialize the board
+  while(true) {
+    // Displays the board
+    ui_draw_board();
 
-  // Switch Player, start at 'W'
+    // Get move from user
+    Move move;
+    printf("Player %c, enter your move (e.g., e2 e4): ", current_player);
+    if (!io_get_move(&move)) {
+      ui_show_message("Invalid move. Try again.");
+      continue;
+    }
 
-  while (true) {
-    // game loop
+    // Make the move
+    char piece = board_get(move.from_row, move.from_col);
+    board_set(move.from_row, move.from_col, '.'); // Clear the source square
+    board_set(move.to_row, move.to_col, piece); // Set the target square  
+
+    // Switch the player
+    current_player = (current_player == 'W') ? 'B' : 'W';
   }
-}
+  }
