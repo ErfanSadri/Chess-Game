@@ -71,8 +71,13 @@ bool is_valid_move(Move move, char current_player) {
 
 
 static bool validate_pawn_move(Move move, char current_player) {
+<<<<<<< HEAD
     int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement
     int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row
+=======
+    int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement based on color
+    int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row based on color
+>>>>>>> 0c85d90bcc2b42cce943c508665911d81833c8ed
 
     int row_diff = move.to_row - move.from_row;
     int col_diff = abs(move.to_col - move.from_col);
@@ -95,53 +100,62 @@ static bool validate_pawn_move(Move move, char current_player) {
     }
 
     // Capturing diagonally
+<<<<<<< HEAD
     if (col_diff == 1 && row_diff == direction) {
         if (target != '.') {
             if (current_player == 'W' && islower(target)) return true;
             if (current_player == 'B' && isupper(target)) return true;
+=======
+    if (col_diff == 1 && row_diff == direction) { //If piece is diagonal to pawn
+        if (target != ' ') { //If target is opposite color
+            if (current_player == 'w' && islower(target)) return true;
+            if (current_player == 'b' && isupper(target)) return true;
+>>>>>>> 0c85d90bcc2b42cce943c508665911d81833c8ed
         }
     }
 
     return false;
 }
 
+<<<<<<< HEAD
 static bool validate_rook_move(Move move, char current_player) {
     //Check if move is in straight line
-    if (!is_straight(move))
-        return false;
+    if (is_straight(move)){
 
-    //Moving horizontally & checking if path is clear
-    if (move.from_row == move.to_row) {
-        int step;
-        if (move.to_col > move.from_col)
-            step = 1;
-        else
-            step = -1;
-        for (int col = move.from_col + step; col != move.to_col; col += step) {
-            if (board_get(move.from_row, col) != '.') return false;
-        }
-    }
+		//Moving horizontally & checking if path is clear
+		if (move.from_row == move.to_row) {
+			int row_step;
+			if (move.to_col > move.from_col)
+				row_step = 1;
+			else
+				row_step = -1;
+			for (int col = move.from_col + row_step; col != move.to_col; col += row_step) {
+				if (board_get(move.from_row, col) != '.') return false;
+			}
+		}
+		
 
-    //Moving vertically & checking if path is clear
-    else if (move.from_col == move.to_col) {
-        int step;
-        if (move.to_row > move.from_row)
-            step = 1;
-        else
-            step = -1;
-        for (int row = move.from_row + step; row != move.to_row; row += step) {
-            if (board_get(row, move.from_col) != '.') return false;
-        }
-    }
-
-    //Check if target square is empty or occupied by enemy piece
-    char target = board_get(move.to_row, move.to_col);
-    if (target == '.')
-        return true;
-    if (current_player == 'W' && islower(target)) 
-        return true;
-    if (current_player == 'B' && isupper(target))
-        return true;
+		//Moving vertically & checking if path is clear
+		else if (move.from_col == move.to_col) {
+			int col_step;
+			if (move.to_row > move.from_row)
+				col_step = 1;
+			else
+				col_step = -1;
+			for (int row = move.from_row + col_step; row != move.to_row; row += col_step) {
+				if (board_get(row, move.from_col) != '.') return false;
+			}
+		}
+		//Check if target square is empty or occupied by enemy piece
+		char target = board_get(move.to_row, move.to_col);
+		if (target == '.')
+			return true;
+		if (current_player == 'W' && islower(target)) 
+			return true;
+		if (current_player == 'B' && isupper(target))
+			return true;
+	}
+   
     return false;    
 }
 
@@ -237,3 +251,29 @@ static bool validate_king_move(Move move, char current_player){
     }
     return false;
 }
+=======
+static bool validate_rook_move(Move move) {
+    int row_diff = abs(move.to_row - move.from_row);
+    int col_diff = abs(move.to_col - move.from_col);
+    
+    char target = board_get(move.to_row, move.to_col);
+    char piece = board_get(move.from_row, move.from_col);
+
+    // Check if the move is straight (same row or column)
+    if (is_straight(move)) {
+        // Check if the path is clear (no pieces in between)
+        for (int i = 1; i < abs(row_diff + col_diff); i++) {
+            int row_step = (row_diff == 0) ? 0 : (row_diff > 0 ? i : -i); // checks if 
+            int col_step = (col_diff == 0) ? 0 : (col_diff > 0 ? i : -i);
+            if (board_get(move.from_row + row_step, move.from_col + col_step) != ' ') {
+                return false; // Path is blocked
+            }
+        }
+        // Check if the target square is empty or occupied by an opponent's piece
+        if (target == ' ' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
+            return true;
+        }
+    }
+    return false;
+}
+>>>>>>> 0c85d90bcc2b42cce943c508665911d81833c8ed
