@@ -104,7 +104,7 @@ static bool validate_pawn_move(Move move, char current_player) {
     return false;
 }
 
-static bool validate_rook_move(Move move) {
+static bool validate_rook_move(Move move, char current_player) {
     int row_diff = abs(move.to_row - move.from_row);
     int col_diff = abs(move.to_col - move.from_col);
     
