@@ -12,11 +12,27 @@
 void game_loop() {
   // Initialize the game
   board_init();
-  char current_player = "W"; // Start with White
+  char current_player = 'W'; // Start with White
 
   while(true) {
     // Displays the board
     ui_draw_board();
+
+    // Checks if the current player is in checkmate
+    if(is_checkmate(current_player)){
+      ui_draw_board();
+      char message[100];
+      sprintf(message, "Checkmate! Player %c wins!", current_player);
+      ui_show_message(message);
+    }
+
+    // Checks if the current player is in check
+    if(is_in_check(current_player)){
+      ui_draw_board();
+      char message[100];
+      sprintf(message, "Check! Player %c is in check!", current_player);
+      ui_show_message(message);
+    }
 
     // Get move from user
     Move move;
@@ -26,7 +42,12 @@ void game_loop() {
       continue;
     }
 
-    // Make the move
+    if (!is_valid_move(move, current_player)) {
+      ui_show_message("Invalid move. Try again.");
+      continue;
+    }
+
+    // Apply the move
     char piece = board_get(move.from_row, move.from_col);
     board_set(move.from_row, move.from_col, '.'); // Clear the source square
     board_set(move.to_row, move.to_col, piece); // Set the target square  
@@ -34,4 +55,5 @@ void game_loop() {
     // Switch the player
     current_player = (current_player == 'W') ? 'B' : 'W';
   }
+  
   }
