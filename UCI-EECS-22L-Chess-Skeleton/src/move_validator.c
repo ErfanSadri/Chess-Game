@@ -1,6 +1,7 @@
 // move_validator.c stub
 #include <ctype.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include "move_validator.h"
 #include "board.h"
 
@@ -39,72 +40,102 @@ static bool is_diagonal(Move m) {
 
 
 bool is_valid_move(Move move, char current_player) {
+    printf("Debug: Entering is_valid_move for player %c\n", current_player);
+    printf("Debug: Validating move from (%d, %d) to (%d, %d) for player %c\n",
+           move.from_row, move.from_col, move.to_row, move.to_col, current_player);
+
     char piece = board_get(move.from_row, move.from_col);
+    printf("Debug: Piece at source (%d, %d) is '%c'\n", move.from_row, move.from_col, piece);
 
     // Empty source
-    if (piece == '.') return false;
+    if (piece == '.') {
+        printf("Debug: Source square is empty.\n");
+        return false;
+    }
 
     // Check piece belongs to player
-    if (current_player == 'W' && !isupper(piece)) return false;
-    if (current_player == 'B' && !islower(piece)) return false;
+    if (current_player == 'W' && !isupper(piece)) {
+        printf("Debug: Piece does not belong to player W.\n");
+        return false;
+    }
+    if (current_player == 'B' && !islower(piece)) {
+        printf("Debug: Piece does not belong to player B.\n");
+        return false;
+    }
 
     // Normalize piece to lowercase for logic
     char normalized = tolower(piece);
+    printf("Debug: Normalized piece is '%c'\n", normalized);
 
     switch (normalized) {
         case 'p':
             return validate_pawn_move(move, current_player);
         case 'r':
-            return validate_rook_move(move, current_player);
+            return validate_rook_move(move);
         case 'n':
-            return validate_knight_move(move, current_player);
+            return validate_knight_move(move);
         case 'b':
-            return validate_bishop_move(move, current_player);
+            return validate_bishop_move(move);
         case 'q':
-            return validate_queen_move(move, current_player);
+            return validate_queen_move(move);
         case 'k':
-            return validate_king_move(move, current_player);
+            return validate_king_move(move);
         default:
             return false;
     }
+    printf("Debug: Invalid piece type '%c'.\n", normalized);
 }
 
- bool validate_pawn_move(Move move, char current_player) {
-    int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement based on color
-    int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row based on color
+bool validate_pawn_move(Move move, char current_player) {
+    int direction = (current_player == 'W') ? 1 : -1; // White moves up (-1), Black moves down (+1)
+    int start_row = (current_player == 'W') ? 1 : 6; // Starting row for pawns
 
     int row_diff = move.to_row - move.from_row;
     int col_diff = abs(move.to_col - move.from_col);
-    
+
     char target = board_get(move.to_row, move.to_col);
+
+    printf("Debug: Pawn move - direction=%d, start_row=%d, row_diff=%d, col_diff=%d, target='%c'\n",
+           direction, start_row, row_diff, col_diff, target);
 
     // Moving forward
     if (col_diff == 0) {
-        // One square forward
+        //One square forward
         if (row_diff == direction && target == '.') {
+            printf("Debug: Pawn moves one square forward.\n");
             return true;
         }
-        // Two squares from starting position
+        //Two squares from starting position
         if (move.from_row == start_row &&
             row_diff == 2 * direction &&
             target == '.' &&
             board_get(move.from_row + direction, move.from_col) == '.') {
+            printf("Debug: Pawn moves two squares forward from starting position.\n");
             return true;
         }
     }
 
     // Capturing diagonally
-    if (col_diff == 1 && row_diff == direction) { //If piece is diagonal to pawn
-        if (target != ' ') { //If target is opposite color
-            if (current_player == 'W' && islower(target)) return true;
-            if (current_player == 'B' && isupper(target)) return true;
+    if (col_diff == 1 && row_diff == direction) {
+        if (target != '.') {
+            if (current_player == 'W' && islower(target)) {
+                printf("Debug: Pawn captures diagonally.\n");
+                return true;
+            }
+            if (current_player == 'B' && isupper(target)) {
+                printf("Debug: Pawn captures diagonally.\n");
+                return true;
+            }
+        } else {
+            printf("Debug: Pawn attempted diagonal capture, but target is empty.\n");
         }
     }
 
+    printf("Debug: Pawn move is invalid.\n");
     return false;
 }
 
- bool validate_rook_move(Move move, char current_player) {
+/* bool validate_rook_move(Move move) {
     int row_diff = abs(move.to_row - move.from_row);
     int col_diff = abs(move.to_col - move.from_col);
     
@@ -113,7 +144,7 @@ bool is_valid_move(Move move, char current_player) {
 
     // Check if the move is straight (same row or column)
     if (is_straight(move)) {
-        // Check if the path is clear (no pieces in between)
+        // Check if the path is clear (no pieces in 1between)
         for (int i = 1; i < abs(row_diff + col_diff); i++) {
             int row_step = (row_diff == 0) ? 0 : (row_diff > 0 ? i : -i); // checks if 
             int col_step = (col_diff == 0) ? 0 : (col_diff > 0 ? i : -i);
@@ -122,14 +153,14 @@ bool is_valid_move(Move move, char current_player) {
             }
         }
         // Check if the target square is empty or occupied by an opponent's piece
-        if (target == ' ' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
+        if (target == '.' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
             return true;
         }
     }
     return false;
-}
+}*/
 
-/*static bool validate_rook_move(Move move, char current_player) {
+bool validate_rook_move(Move move) {
     //Check if move is in straight line
     if (is_straight(move)){
 
@@ -159,19 +190,18 @@ bool is_valid_move(Move move, char current_player) {
 		}
 		//Check if target square is empty or occupied by enemy piece
 		char target = board_get(move.to_row, move.to_col);
-		if (target == '.')
-			return true;
-		if (current_player == 'W' && islower(target)) 
-			return true;
-		if (current_player == 'B' && isupper(target))
-			return true;
+		char piece = board_get(move.from_row, move.from_col);
+        
+        if (target == '.' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
+            return true;
+        }
 	}
    
     return false;    
 }
-*/
 
- bool validate_knight_move(Move move, char current_player) {
+
+ bool validate_knight_move(Move move) {
     /*
     Knight moves in L shape: 2 squares up/down and 1 square left/right
                             or 1 square up/down and 2 squares left/right.
@@ -182,13 +212,16 @@ bool is_valid_move(Move move, char current_player) {
 
     if ((row_diff == 2 && col_diff == 1) || (row_diff == 1 && col_diff == 2)) {
         char target = board_get(move.to_row, move.to_col); 
-        if ((target == '.') || (current_player == 'W' && islower(target)) || (current_player == 'B' && isupper(target)))
+        char piece = board_get(move.from_row, move.from_col);
+        // Check if target square is empty or occupied by enemy piece
+        if (target == '.' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
             return true;
+        }
     }
     return false;
 }
 
- bool validate_bishop_move(Move move, char current_player){
+ bool validate_bishop_move(Move move){
     //Check if move is diagonal
     if (is_diagonal(move)){
 
@@ -217,22 +250,25 @@ bool is_valid_move(Move move, char current_player) {
         
         //Check if target square is empty or occupied by enemy piece
         char target = board_get(move.to_row, move.to_col);
-        if ((target == '.') || (current_player == 'W' && islower(target)) || (current_player == 'B' && isupper(target)))
+        char piece = board_get(move.from_row, move.from_col);
+        
+        if (target == '.' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
             return true;
+        }
     }
     return false;
 }
 
- bool validate_queen_move(Move move, char current_player){
+ bool validate_queen_move(Move move){
     //Already implement rook and bishop move validation, we can just call them
-    if (validate_rook_move(move, current_player) || 
-        validate_bishop_move(move, current_player)) {
+    if (validate_rook_move(move) || 
+        validate_bishop_move(move)) {
         return true;
     }
     return false;
 }
 
- bool validate_king_move(Move move, char current_player){
+ bool validate_king_move(Move move){
     /*
     King can move one square in any direction.
     row = |to_row - from_row| = 1 && col = |to_col - from_col| = 0
@@ -247,8 +283,11 @@ bool is_valid_move(Move move, char current_player) {
 
     if ((row_diff == 1 && col_diff == 0) || (col_diff == 1 && row_diff == 0) || (row_diff == 1 && col_diff == 1)) {
         char target = board_get(move.to_row, move.to_col);
-        if ((target == '.') || (current_player == 'W' && islower(target)) || (current_player == 'B' && isupper(target)))
+        char piece = board_get(move.from_row, move.from_col);
+        // Check if target square is empty or occupied by enemy piece
+        if (target == '.' || (islower(target) && isupper(piece)) || (isupper(target) && islower(piece))) {
             return true;
+        }
     }
     return false;
 }

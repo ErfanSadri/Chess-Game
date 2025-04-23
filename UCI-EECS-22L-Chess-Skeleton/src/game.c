@@ -12,11 +12,13 @@
 void game_loop() {
   // Initialize the game
   board_init();
-  char current_player = 'W'; // Start with White
 
   while(true) {
     // Displays the board
     ui_draw_board();
+
+    char current_player = player_get_current();
+    //printf("Debug: Current player is %c\n", current_player);
 
     // Checks if the current player is in checkmate
     if(is_checkmate(current_player)){
@@ -50,10 +52,8 @@ void game_loop() {
     // Apply the move
     char piece = board_get(move.from_row, move.from_col);
     board_set(move.from_row, move.from_col, '.'); // Clear the source square
-    board_set(move.to_row, move.to_col, piece); // Set the target square  
-
-    // Switch the player
-    current_player = (current_player == 'W') ? 'B' : 'W';
+    board_set(move.to_row, move.to_col, piece); // Set the target square
+    player_switch(); // Switch players
+   
   }
-  
-  }
+}
