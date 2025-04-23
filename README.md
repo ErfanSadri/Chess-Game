@@ -5,5 +5,5 @@ Kyle Haggart 76716794
 Avadi Seneviratne 29813988
 Yifei Wang 38601395
 Cameron Tran 91509836 -- Did "game.c" and part of "check.c"
-Kaylah Joiner 50771252
+Kaylah Joiner 50772152 -- Fixed "move_validator.c", "move_validator.h", and "io.c"
 Erfan Sadri 69884183
