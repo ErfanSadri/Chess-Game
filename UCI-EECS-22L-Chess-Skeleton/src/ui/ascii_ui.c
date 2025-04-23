@@ -1,17 +1,17 @@
 
 #include <stdio.h>
 #include "ui.h"
-
+#include "board.h"
 void ui_init() {}
 
 void ui_draw_board() {
     printf("  a b c d e f g h\n");
-    for (int i = 8; i >= 1; i--) {
-        printf("%d ", i);
+    for (int i = 0; i < 8; i++) {
+        printf("%d ", i+1);
         for (int j = 0; j < 8; j++) {
-            printf(". ");
+            printf("%c ", board[i][j]);
         }
-        printf("%d\n", i);
+        printf("%d\n", i+1);
     }
     printf("  a b c d e f g h\n");
 }
