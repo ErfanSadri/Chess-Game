@@ -3,6 +3,8 @@
 #include <string.h>
 #include <ctype.h>
 #include "io.h"
+#include "move_validator.h"
+#include "player.h"
 
 static int file_to_col(char file)
 {
@@ -44,7 +46,7 @@ bool io_get_move(Move* move)
     move->from_row = rank_to_row(input[1]);
     move->to_col = file_to_col(input[3]);
     move->to_row = rank_to_row(input[4]);
-    if (is_valid_move(move, player_get_current()))
+    if (is_valid_move(*move, player_get_current()))
     {
         return true;
     }
