@@ -11,7 +11,8 @@ void board_init() {
 
     //initialize the board with empty spaces
     // '.' represents an empty square
-    for(int row=0; row<8; row++) {
+    // removing blank spaces in the board 
+    for(int row=2; row<6; row++) {
         for(int col=0; col<8; col++){
             board[row][col] = '.';
         }
@@ -41,10 +42,16 @@ void board_init() {
 }
 
 char board_get(int row, int col) {
-    char get_piece = board[row-1][col-1];
-    return get_piece;
+    //char get_piece = board[row-1][col-1];
+    //return get_piece; *changing rq
+    if (row < 1 || row  > 8 || col < 1 || col > 8) {
+        return '.'; // Return empty square if out of bounds
+    }
+    return board[row-1][col-1]; // Adjust for 0-based index
 }
 
 void board_set(int row, int col, char piece) {
+   if (row >= 1 && row <= 8 && col >=1 && col <= 8){
     board[row-1][col-1] = piece;
+}
 }
