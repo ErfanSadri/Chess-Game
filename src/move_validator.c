@@ -69,7 +69,7 @@ bool is_valid_move(Move move, char current_player) {
     }
 }
 
-static bool validate_pawn_move(Move move, char current_player) {
+ bool validate_pawn_move(Move move, char current_player) {
     int direction = (current_player == 'W') ? -1 : 1; //Direction of pawn movement based on color
     int start_row = (current_player == 'W') ? 6 : 1; // Defines starting row based on color
 
@@ -104,7 +104,7 @@ static bool validate_pawn_move(Move move, char current_player) {
     return false;
 }
 
-static bool validate_rook_move(Move move, char current_player) {
+ bool validate_rook_move(Move move, char current_player) {
     int row_diff = abs(move.to_row - move.from_row);
     int col_diff = abs(move.to_col - move.from_col);
     
@@ -171,7 +171,7 @@ static bool validate_rook_move(Move move, char current_player) {
 }
 */
 
-static bool validate_knight_move(Move move, char current_player) {
+ bool validate_knight_move(Move move, char current_player) {
     /*
     Knight moves in L shape: 2 squares up/down and 1 square left/right
                             or 1 square up/down and 2 squares left/right.
@@ -188,7 +188,7 @@ static bool validate_knight_move(Move move, char current_player) {
     return false;
 }
 
-static bool validate_bishop_move(Move move, char current_player){
+ bool validate_bishop_move(Move move, char current_player){
     //Check if move is diagonal
     if (is_diagonal(move)){
 
@@ -223,7 +223,7 @@ static bool validate_bishop_move(Move move, char current_player){
     return false;
 }
 
-static bool validate_queen_move(Move move, char current_player){
+ bool validate_queen_move(Move move, char current_player){
     //Already implement rook and bishop move validation, we can just call them
     if (validate_rook_move(move, current_player) || 
         validate_bishop_move(move, current_player)) {
@@ -232,7 +232,7 @@ static bool validate_queen_move(Move move, char current_player){
     return false;
 }
 
-static bool validate_king_move(Move move, char current_player){
+ bool validate_king_move(Move move, char current_player){
     /*
     King can move one square in any direction.
     row = |to_row - from_row| = 1 && col = |to_col - from_col| = 0
