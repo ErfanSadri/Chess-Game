@@ -13,6 +13,8 @@ static bool is_enemy(char piece, char player) {
         return islower(piece);
     else if (player == 'B')
         return isupper(piece);
+        
+    return false;
 }
 
 bool is_in_check(char player) {
