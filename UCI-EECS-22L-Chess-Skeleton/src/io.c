@@ -46,8 +46,13 @@ bool io_get_move(Move* move)
     move->from_row = rank_to_row(input[1]);
     move->to_col = file_to_col(input[3]);
     move->to_row = rank_to_row(input[4]);
+
+    printf("Move: from (%d, %d) to (%d, %d)\n", move->from_row, move->from_col, move->to_row, move->to_col);
+
+    
     if (is_valid_move(*move, player_get_current()))
-    {
+    {   
+        printf("This is_valid_move is from io.c^^^ \n");
         return true;
     }
     return false;

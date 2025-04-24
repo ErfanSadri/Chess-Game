@@ -14,5 +14,6 @@ char board_get(int row, int col);
 
 // Sets the piece at a given position
 void board_set(int row, int col, char piece);
+//void board_print(); // Prints the current state of the board for debugging
 
 #endif
