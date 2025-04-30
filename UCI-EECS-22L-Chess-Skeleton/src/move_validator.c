@@ -38,7 +38,7 @@ static bool is_diagonal(Move m) {
     
 }
 
-
+//if valid move debug statements
 bool is_valid_move(Move move, char current_player) {
     printf("Debug: Entering is_valid_move for player %c\n", current_player);
     printf("Debug: Validating move from (%d, %d) to (%d, %d) for player %c\n",
@@ -65,9 +65,9 @@ bool is_valid_move(Move move, char current_player) {
 
     // Normalize piece to lowercase for logic
     char normalized = tolower(piece);
-    printf("Debug: Normalized piece is '%c'\n", normalized);
+    printf("Debug: Normalized piece is '%c'\n", normalized); 
 
-    switch (normalized) {
+    switch (normalized) { 
         case 'p':
             return validate_pawn_move(move, current_player);
         case 'r':
@@ -90,7 +90,7 @@ bool validate_pawn_move(Move move, char current_player) {
     int direction = (current_player == 'W') ? 1 : -1; // White moves up (-1), Black moves down (+1)
     int start_row = (current_player == 'W') ? 1 : 6; // Starting row for pawns
 
-    int row_diff = move.to_row - move.from_row;
+    int row_diff = move.to_row - move.from_row; //can only move forward so row_diff must be absolute
     int col_diff = abs(move.to_col - move.from_col);
 
     char target = board_get(move.to_row, move.to_col);
@@ -260,6 +260,7 @@ bool validate_rook_move(Move move) {
 }
 
  bool validate_queen_move(Move move){
+    //Uses rook and bishop functions to check if valid diagonal and straight spaces are open
     //Already implement rook and bishop move validation, we can just call them
     if (validate_rook_move(move) || 
         validate_bishop_move(move)) {
