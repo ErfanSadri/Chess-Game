@@ -52,7 +52,7 @@ bool io_get_move(Move* move)
     
     if (is_valid_move(*move, player_get_current()))
     {   
-        printf("This is_valid_move is from io.c^^^ \n");
+        //printf("This is_valid_move is from io.c^^^ \n");
         return true;
     }
     return false;

@@ -14,5 +14,5 @@ void player_switch() {
     } else if (current_player == 'B') {
         current_player = 'W';
     }
-    printf("Debug: Current player switched to '%c'\n", current_player);
+//printf("Debug: Current player switched to '%c'\n", current_player);
 }
