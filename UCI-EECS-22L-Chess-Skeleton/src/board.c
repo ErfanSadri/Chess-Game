@@ -8,7 +8,7 @@
 char board[BOARD_SIZE][BOARD_SIZE];
 
 void board_init() {
-    printf("Debug: Initializing board...\n");
+    //printf("Debug: Initializing board...\n");
 
     //initialize the board with empty spaces
     // '.' represents an empty square
@@ -29,7 +29,6 @@ void board_init() {
     for (int col = 0; col < 8; col++) {
         board[1][col] = 'P';  
     }
-
 
     board[7][0] = board[7][7] = 'r';  //set black rooks
     board[7][1] = board[7][6] = 'n';  //set black knights   
@@ -60,7 +59,7 @@ void board_set(int row, int col, char piece) {
         //printf("Debug: board_set(%d, %d, '%c')\n", row, col, piece);
         board[row][col] = piece;
     } /*else {
-        printf("Debug: board_set(%d, %d, '%c') - Out of bounds, no update performed\n", row, col, piece);
+        //printf("Debug: board_set(%d, %d, '%c') - Out of bounds, no update performed\n", row, col, piece);
     }*/
 }
 

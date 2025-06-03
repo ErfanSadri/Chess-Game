@@ -40,32 +40,32 @@ static bool is_diagonal(Move m) {
 
 //if valid move debug statements
 bool is_valid_move(Move move, char current_player) {
-    printf("Debug: Entering is_valid_move for player %c\n", current_player);
-    printf("Debug: Validating move from (%d, %d) to (%d, %d) for player %c\n",
-           move.from_row, move.from_col, move.to_row, move.to_col, current_player);
+    //printf("Debug: Entering is_valid_move for player %c\n", current_player);
+    //printf("Debug: Validating move from (%d, %d) to (%d, %d) for player %c\n",
+    //       move.from_row, move.from_col, move.to_row, move.to_col, current_player);
 
     char piece = board_get(move.from_row, move.from_col);
-    printf("Debug: Piece at source (%d, %d) is '%c'\n", move.from_row, move.from_col, piece);
+    //printf("Debug: Piece at source (%d, %d) is '%c'\n", move.from_row, move.from_col, piece);
 
     // Empty source
     if (piece == '.') {
-        printf("Debug: Source square is empty.\n");
+        //printf("Debug: Source square is empty.\n");
         return false;
     }
 
     // Check piece belongs to player
     if (current_player == 'W' && !isupper(piece)) {
-        printf("Debug: Piece does not belong to player W.\n");
+        //printf("Debug: Piece does not belong to player W.\n");
         return false;
     }
     if (current_player == 'B' && !islower(piece)) {
-        printf("Debug: Piece does not belong to player B.\n");
+        //printf("Debug: Piece does not belong to player B.\n");
         return false;
     }
 
     // Normalize piece to lowercase for logic
     char normalized = tolower(piece);
-    printf("Debug: Normalized piece is '%c'\n", normalized); 
+    //printf("Debug: Normalized piece is '%c'\n", normalized); 
 
     switch (normalized) { 
         case 'p':
@@ -83,7 +83,7 @@ bool is_valid_move(Move move, char current_player) {
         default:
             return false;
     }
-    printf("Debug: Invalid piece type '%c'.\n", normalized);
+    //printf("Debug: Invalid piece type '%c'.\n", normalized);
 }
 
 bool validate_pawn_move(Move move, char current_player) {
@@ -95,14 +95,14 @@ bool validate_pawn_move(Move move, char current_player) {
 
     char target = board_get(move.to_row, move.to_col);
 
-    printf("Debug: Pawn move - direction=%d, start_row=%d, row_diff=%d, col_diff=%d, target='%c'\n",
-           direction, start_row, row_diff, col_diff, target);
+    //printf("Debug: Pawn move - direction=%d, start_row=%d, row_diff=%d, col_diff=%d, target='%c'\n",
+    //       direction, start_row, row_diff, col_diff, target);
 
     // Moving forward
     if (col_diff == 0) {
         //One square forward
         if (row_diff == direction && target == '.') {
-            printf("Debug: Pawn moves one square forward.\n");
+            //printf("Debug: Pawn moves one square forward.\n");
             return true;
         }
         //Two squares from starting position
@@ -110,7 +110,7 @@ bool validate_pawn_move(Move move, char current_player) {
             row_diff == 2 * direction &&
             target == '.' &&
             board_get(move.from_row + direction, move.from_col) == '.') {
-            printf("Debug: Pawn moves two squares forward from starting position.\n");
+            //printf("Debug: Pawn moves two squares forward from starting position.\n");
             return true;
         }
     }
@@ -119,19 +119,19 @@ bool validate_pawn_move(Move move, char current_player) {
     if (col_diff == 1 && row_diff == direction) {
         if (target != '.') {
             if (current_player == 'W' && islower(target)) {
-                printf("Debug: Pawn captures diagonally.\n");
+                //printf("Debug: Pawn captures diagonally.\n");
                 return true;
             }
             if (current_player == 'B' && isupper(target)) {
-                printf("Debug: Pawn captures diagonally.\n");
+                //printf("Debug: Pawn captures diagonally.\n");
                 return true;
             }
         } else {
-            printf("Debug: Pawn attempted diagonal capture, but target is empty.\n");
+            //printf("Debug: Pawn attempted diagonal capture, but target is empty.\n");
         }
     }
 
-    printf("Debug: Pawn move is invalid.\n");
+    //printf("Debug: Pawn move is invalid.\n");
     return false;
 }
 
