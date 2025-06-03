@@ -57,9 +57,16 @@ bool is_in_check(char player) {
             if (board_piece == '.') continue; //skip empty squares
             
             if (is_enemy(board_piece, player)) {    //check it belongs to the enemy
-                /*Check if the piece can attack the king, set the king's position as the target square like as an input move but not really
-                We can use is_valid_move to check if the piece can attack the king
-                */
+                Move attack;
+                attack.from_row = row;
+                attack.from_col = col;
+                attack.to_row = king_row;
+                attack.to_col = king_col;
+                // Enemy player is the opposite of 'player'
+                char enemy_player = (player == 'W') ? 'B' : 'W';
+                if (is_valid_move(attack, enemy_player)) {
+                    return true;
+                }
             }
         }
     }
@@ -128,4 +135,4 @@ bool is_checkmate(char player) {
         */
 
     }
-    
+
