@@ -42,10 +42,4 @@ run: all
 
 .PHONY: all clean run
 
-
 UI_OBJ = $(patsubst %.c, $(BUILD_DIR)/ui/%.o, $(notdir $(wildcard $(UI_DIR)/*.c)))
-
-$(OUT): $(OBJ) $(UI_OBJ)
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ $^
-
