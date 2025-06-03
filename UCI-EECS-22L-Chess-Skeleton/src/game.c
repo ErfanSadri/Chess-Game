@@ -23,9 +23,11 @@ void game_loop() {
     // Checks if the current player is in checkmate
     if(is_checkmate(current_player)){
       ui_draw_board();
+      char winner = (current_player == 'W') ? 'B' : 'W'; // The *other* player wins
       char message[100];
-      sprintf(message, "Checkmate! Player %c wins!", current_player);
+      sprintf(message, "Checkmate! Player %c wins!", winner);
       ui_show_message(message);
+      break;
     }
 
     // Checks if the current player is in check
