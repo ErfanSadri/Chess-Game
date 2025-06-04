@@ -8,6 +8,7 @@
 typedef struct {
     int from_row, from_col;
     int to_row, to_col;
+    char piece;
 } Move;
 
 // Reads input and parses into a Move
