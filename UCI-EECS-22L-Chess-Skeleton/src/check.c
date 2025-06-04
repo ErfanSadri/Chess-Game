@@ -5,6 +5,7 @@
 #include "move_validator.h"
 #include "io.h"
 
+// Stub: Checks if the player's piece is the enemy's or the players
 static bool is_enemy(char piece, char player) {
     if (piece == '.')
      return false;
@@ -17,6 +18,8 @@ static bool is_enemy(char piece, char player) {
     return false;
 }
 
+
+// Stub: Determines if the given player is in check.
 bool is_in_check(char player) {
      /*
     Determine the king piece based on the player ('K' or 'k').
@@ -73,17 +76,18 @@ bool is_in_check(char player) {
     return false;
 }
 
-bool is_checkmate(char player) {
+// Stub: Checks if a given players is in checkmate
+bool is_checkmate(char player) { 
     if (!is_in_check(player)) {
-        return false; // No checkmate
+        return false; // Not in check, so not checkmate
     }
 
-    // King's Position
+    // Find the king's position
     int king_row = -1, king_col = -1;
     char king_piece = (player == 'W') ? 'K' : 'k';
-    for(int row = 0; row < 8; row++) {
-        for(int col = 0; col < 8; col++) {
-            if(board[row][col] == king_piece) {
+    for (int row = 0; row < 8; row++) {
+        for (int col = 0; col < 8; col++) {
+            if (board[row][col] == king_piece) {
                 king_row = row;
                 king_col = col;
                 break;
@@ -91,48 +95,73 @@ bool is_checkmate(char player) {
         }
     }
 
-    // Possible moves for the king to escape
+    // Try all possible king moves
     for (int dr = -1; dr <= 1; dr++) {
         for (int dc = -1; dc <= 1; dc++) {
-            if (dr == 0 && dc == 0) continue; // Skip the current position
-            
+            if (dr == 0 && dc == 0) continue;
             int new_row = king_row + dr;
             int new_col = king_col + dc;
-            
-            // Check if the new position is within the bounds
             if (new_row >= 0 && new_row < 8 && new_col >= 0 && new_col < 8) {
-                char original_piece = board[new_row][new_col];
-                board[king_row][king_col] = '.'; // Temporarily move the king
-                board[new_row][new_col] = king_piece; // Move the king to the new position
-
-                // Restore the board and return false (not checkmate)
-                if(!is_in_check(player)) {
+                Move move;
+                move.from_row = king_row;
+                move.from_col = king_col;
+                move.to_row = new_row;
+                move.to_col = new_col;
+                move.piece = king_piece;
+                if (is_valid_move(move, player)) {
+                    // Simulate the move
+                    char temp = board[new_row][new_col];
+                    board[king_row][king_col] = '.';
+                    board[new_row][new_col] = king_piece;
+                    bool still_in_check = is_in_check(player);
+                    // Undo the move
                     board[king_row][king_col] = king_piece;
-                    board[new_row][new_col] = original_piece;
-                    return false;
+                    board[new_row][new_col] = temp;
+                    if (!still_in_check) {
+                        return false; // King can escape
                     }
-                
-                // Restore the board
-                board[king_row][king_col] = king_piece;
-                board[new_row][new_col] = original_piece; 
                 }
             }
         }
-        // No valid moves, checkmate
-        return true; 
-        
-        /*
-        ***Can I use is_in_check() here? and while loop?? 
-        check if king is in check, 
-        If yes, check if there is any square the king can move to
-        Check again if the king is in check.
-        If yes, repeat the process until there is no square the king can move to.
-        If no, return true.
-        else return false.
-
-        another way to counter check is to block the attack by moving a piece in between the king and the attacking piece.
-        Check if there is any piece that can block the attack.  
-        */
-
     }
+
+    // Try all possible moves for all friendly pieces to block/capture
+    for (int from_row = 0; from_row < 8; from_row++) {
+        for (int from_col = 0; from_col < 8; from_col++) {
+            char piece = board[from_row][from_col];
+            // Skip empty squares and the king itself
+            if (piece == '.' || piece == king_piece) continue;
+            // Check if piece belongs to the player
+            if ((player == 'W' && isupper(piece)) || (player == 'B' && islower(piece))) {
+                for (int to_row = 0; to_row < 8; to_row++) {
+                    for (int to_col = 0; to_col < 8; to_col++) {
+                        if (from_row == to_row && from_col == to_col) continue;
+                        Move move;
+                        move.from_row = from_row;
+                        move.from_col = from_col;
+                        move.to_row = to_row;
+                        move.to_col = to_col;
+                        move.piece = piece;
+                        if (is_valid_move(move, player)) {
+                            // Simulate the move
+                            char temp = board[to_row][to_col];
+                            board[from_row][from_col] = '.';
+                            board[to_row][to_col] = piece;
+                            bool still_in_check = is_in_check(player);
+                            // Undo the move
+                            board[from_row][from_col] = piece;
+                            board[to_row][to_col] = temp;
+                            if (!still_in_check) {
+                                return false; // A piece can block/capture
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // No valid moves, checkmate
+    return true;
+}
 
