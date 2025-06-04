@@ -1,6 +1,6 @@
-## chess-silly-billy-jellyfish
+# chess-silly-billy-jellyfish
 
-# MEMEBER CONTRIBUTION
+## MEMBER CONTRIBUTION
 **April Carlos 57045714**
     - Did "player.c", part of "move_validator.c", and part of "check.c"
 Kyle Haggart 76716794 -- Did "board.c"
