@@ -1,6 +1,8 @@
-# chess-silly-billy-jellyfish
-EECS 22L project for team silly-billy-jellyfish
-April Carlos 57045714 -- Did "player.c", part of "move_validator.c", and part of "check.c"
+## chess-silly-billy-jellyfish
+
+# MEMEBER CONTRIBUTION
+**April Carlos 57045714**
+    - Did "player.c", part of "move_validator.c", and part of "check.c"
 Kyle Haggart 76716794 -- Did "board.c"
 Avadi Seneviratne 29813988 -- Did "move_validator.c" and "board.c"
 Yifei Wang 38601395 -- Did "io.c"
